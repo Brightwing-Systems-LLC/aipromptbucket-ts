@@ -1,0 +1,43 @@
+{
+  "name": "aipromptbucket",
+  "version": "0.1.0",
+  "description": "TypeScript SDK for AI Prompt Bucket — managed prompt registry for teams",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "ai",
+    "prompts",
+    "llm",
+    "prompt-management",
+    "sdk"
+  ],
+  "author": "Bright Wing Solutions LLC",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "homepage": "https://aipromptbucket.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brightwingsolutions/aipromptbucket-ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.4"
+  }
+}
