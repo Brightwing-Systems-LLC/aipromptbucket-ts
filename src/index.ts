@@ -2,13 +2,16 @@
 
 export { Client } from "./client.js";
 export type { ClientConfig } from "./client.js";
+export { configure, getPrompt } from "./drop-in.js";
 export type {
   AnalysisFinding,
   AnalysisResult,
   APIResponse,
+  ConfigureOptions,
   CreateLabelOptions,
   CreatePromptOptions,
   CreateSnapshotOptions,
+  GetPromptOptions,
   HealthCheck,
   HealthScore,
   ImpactResult,

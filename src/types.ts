@@ -167,3 +167,21 @@ export interface CreateSnapshotOptions {
   name: string;
   description?: string;
 }
+
+// ── Drop-in function types ──
+
+export interface GetPromptOptions {
+  variables?: Record<string, string>;
+  label?: string;
+  fallback?: string;
+  ttl?: number;
+  apiKey?: string;
+  baseUrl?: string;
+}
+
+export interface ConfigureOptions {
+  apiKey?: string;
+  baseUrl?: string;
+  defaultLabel?: string;
+  defaultTtl?: number;
+}

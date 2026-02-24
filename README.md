@@ -17,7 +17,45 @@ export AIPROMPTBUCKET_API_KEY="sk-api01-your-key-here"
 export AIPROMPTBUCKET_URL="https://aipromptbucket.com"  # optional, this is the default
 ```
 
-## Quick Start
+## Quick Start — `getPrompt()`
+
+The simplest way to use AI Prompt Bucket. One function, no boilerplate:
+
+```typescript
+import { getPrompt } from "aipromptbucket";
+
+// Fetch a rendered prompt
+const text = await getPrompt("my-prompt");
+
+// With variables
+const text = await getPrompt("my-prompt", { variables: { name: "Alice" } });
+
+// With a specific label
+const text = await getPrompt("my-prompt", { label: "staging" });
+
+// With a fallback if the service is unreachable
+const text = await getPrompt("my-prompt", { fallback: "You are a helpful assistant." });
+
+// With TTL caching (seconds)
+const text = await getPrompt("my-prompt", { ttl: 300 });
+```
+
+Set global defaults so you don't repeat yourself:
+
+```typescript
+import { configure } from "aipromptbucket";
+
+configure({
+  apiKey: "sk-api01-...",
+  baseUrl: "https://aipromptbucket.com",
+  defaultLabel: "production",
+  defaultTtl: 300,
+});
+```
+
+## Using the Full Client
+
+For advanced use cases (creating prompts, managing versions, labels, etc.):
 
 ```typescript
 import { Client } from "aipromptbucket";

@@ -18,14 +18,16 @@
   ],
   "scripts": {
     "build": "tsc",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
   },
   "keywords": [
     "ai",
     "prompts",
     "llm",
     "prompt-management",
-    "sdk"
+    "sdk",
+    "typescript"
   ],
   "author": "Bright Wing Solutions LLC",
   "license": "MIT",
@@ -35,7 +37,10 @@
   "homepage": "https://aipromptbucket.com",
   "repository": {
     "type": "git",
-    "url": "https://github.com/brightwingsolutions/aipromptbucket-ts"
+    "url": "https://github.com/Brightwing-Systems-LLC/aipromptbucket-ts"
+  },
+  "bugs": {
+    "url": "https://github.com/Brightwing-Systems-LLC/aipromptbucket-ts/issues"
   },
   "devDependencies": {
     "@types/node": "^25.3.0",
