@@ -2,11 +2,21 @@
 
 export { Client } from "./client.js";
 export type { ClientConfig } from "./client.js";
-export { configure, getPrompt } from "./drop-in.js";
+export {
+  configure,
+  getPrompt,
+  registerFallback,
+  warmPrompts,
+} from "./drop-in.js";
+export { PromptCache } from "./cache.js";
+export { CircuitBreaker } from "./circuit-breaker.js";
+export type { CircuitState } from "./circuit-breaker.js";
 export type {
   AnalysisFinding,
   AnalysisResult,
   APIResponse,
+  CacheEvent,
+  CacheStore,
   ConfigureOptions,
   CreateLabelOptions,
   CreatePromptOptions,

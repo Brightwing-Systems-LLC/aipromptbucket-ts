@@ -168,13 +168,43 @@ export interface CreateSnapshotOptions {
   description?: string;
 }
 
+// ── Cache types ──
+
+/**
+ * Pluggable persistent cache backend (e.g. Redis, file system, SQLite).
+ * The SDK uses this as a secondary layer behind the in-memory cache.
+ */
+export interface CacheStore {
+  /** Return the cached value or null if missing/expired. */
+  get(key: string): Promise<string | null>;
+  /** Store a value. `ttlSeconds` is advisory — implementations may ignore it. */
+  set(key: string, value: string, ttlSeconds?: number): Promise<void>;
+}
+
+/** Emitted by the SDK for observability into cache behavior. */
+export interface CacheEvent {
+  type:
+    | "hit"           // Fresh cache hit
+    | "stale"         // Stale value returned (revalidation pending)
+    | "miss"          // No cache, fetching from API
+    | "refresh"       // Background revalidation completed
+    | "fallback"      // Using registered or inline fallback
+    | "circuit_open"; // Circuit breaker prevented API call
+  slug: string;
+  label: string;
+  timestamp: number;
+}
+
 // ── Drop-in function types ──
 
 export interface GetPromptOptions {
   variables?: Record<string, string>;
   label?: string;
   fallback?: string;
+  /** Seconds the cached value is considered fresh. */
   ttl?: number;
+  /** Seconds a stale cached value remains usable after TTL expires (overrides global). */
+  staleTtl?: number;
   apiKey?: string;
   baseUrl?: string;
 }
@@ -183,5 +213,17 @@ export interface ConfigureOptions {
   apiKey?: string;
   baseUrl?: string;
   defaultLabel?: string;
+  /** Default TTL in seconds for fresh cache entries. */
   defaultTtl?: number;
+  /**
+   * How long (seconds) a stale cache entry remains usable after its TTL expires.
+   * Default: 3600 (1 hour). Set to 0 to disable stale-while-revalidate.
+   */
+  staleTtl?: number;
+  /** Circuit breaker configuration, or `false` to disable. Enabled by default. */
+  circuitBreaker?: { threshold?: number; resetTimeout?: number } | false;
+  /** Optional persistent cache backend. */
+  cacheStore?: CacheStore;
+  /** Callback invoked on cache events for observability/logging. */
+  onCacheStatus?: (event: CacheEvent) => void;
 }
